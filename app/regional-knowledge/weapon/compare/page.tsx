@@ -94,10 +94,12 @@ export default async function WeaponComparePage({
             <div className="grid grid-cols-2 gap-3">
               {[weaponA, weaponB].map((w, idx) => (
                 <div key={w.slug} className="overflow-hidden rounded border border-border bg-panel">
-                  <div className="aspect-video w-full overflow-hidden bg-panel-2">
-                    {/* eslint-disable-next-line @next/next/no-img-element -- external, arbitrary-host photo */}
-                    <img src={proxiedImageUrl(w.imageUrl)} alt={w.name} className="h-full w-full object-cover" />
-                  </div>
+                  {w.imageUrl && (
+                    <div className="aspect-video w-full overflow-hidden bg-panel-2">
+                      {/* eslint-disable-next-line @next/next/no-img-element -- external, arbitrary-host photo */}
+                      <img src={proxiedImageUrl(w.imageUrl)} alt={w.name} className="h-full w-full object-cover" />
+                    </div>
+                  )}
                   <div className="p-2">
                     <p className={`text-xs font-semibold ${idx === 0 ? "text-accent" : "text-gold"}`}>{w.name}</p>
                     <p className="font-mono text-[10px] uppercase tracking-widest text-muted">
