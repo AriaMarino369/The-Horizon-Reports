@@ -7,19 +7,17 @@ import {
   flagEmoji,
   type TrendingIncidentMapData,
 } from "@/app/components/trendingIncidentShared";
+import { IncidentBriefingMapLoader } from "@/app/components/IncidentBriefingMapLoader";
 
 // Reuses the same free Web Speech API narration approach as VoiceoverButton
 // (zero cost, no API key, client-side only) — see that component for the
 // tradeoffs. This player adds a cinematic "briefing video" shell around it:
-// a radar-style map backdrop that pans/zooms to each incident's coordinates,
-// a HUD timer, and lower-third captions, built entirely from data already
-// on the Global Conflict Map (no new fields, no video file, no avatar API).
+// the same free OSM map tiles as the Global Conflict Map, flying to each
+// incident's coordinates, plus a HUD timer and lower-third captions — built
+// entirely from data already on that map (no new fields, no video file, no
+// avatar API).
 const RATE_KEY = "fgintel:voiceover-rate";
 const VOICE_KEY = "fgintel:voiceover-voice";
-
-function project(lat: number, lon: number): { x: number; y: number } {
-  return { x: ((lon + 180) / 360) * 100, y: ((90 - lat) / 180) * 100 };
-}
 
 function formatClock(totalSeconds: number): string {
   const m = Math.floor(totalSeconds / 60)
@@ -169,7 +167,6 @@ export function IncidentBriefingPlayer({ incidents }: { incidents: TrendingIncid
   if (incidents.length === 0) return null;
 
   const current = incidents[Math.min(index, incidents.length - 1)];
-  const { x, y } = project(current.latitude, current.longitude);
   const color = CATEGORY_COLORS[current.category];
 
   return (
@@ -206,45 +203,12 @@ export function IncidentBriefingPlayer({ incidents }: { incidents: TrendingIncid
             </button>
 
             <div className="relative aspect-video w-full overflow-hidden bg-[#0a0c08]">
-              {/* Radar/map backdrop: a dotted world grid that pans/zooms via
-                  transform-origin toward the current incident's projected
-                  lat/long — a stylized "camera move" with no map tiles or
-                  external calls needed inside the player itself. */}
-              <div
-                className="dot-grid absolute inset-0"
-                style={{
-                  // Pan first (shift the incident's point to the frame's
-                  // center, in the element's own untransformed coordinate
-                  // space), then zoom around that now-centered point — so
-                  // the camera visibly flies to the incident instead of
-                  // just zooming in place around wherever it started.
-                  transform:
-                    status === "idle" ? "scale(1)" : `scale(2.4) translate(${50 - x}%, ${50 - y}%)`,
-                  transition: "transform 1.1s ease",
-                }}
-              >
-                {incidents.map((inc, i) => {
-                  const p = project(inc.latitude, inc.longitude);
-                  const isCurrent = i === index;
-                  return (
-                    <span
-                      key={inc.id}
-                      className="absolute"
-                      style={{ left: `${p.x}%`, top: `${p.y}%`, transform: "translate(-50%, -50%)" }}
-                    >
-                      {isCurrent && (
-                        <span
-                          className="absolute inset-0 -m-2 animate-ping rounded-full"
-                          style={{ backgroundColor: CATEGORY_COLORS[inc.category], opacity: 0.4 }}
-                        />
-                      )}
-                      <span
-                        className={`relative block rounded-full ${isCurrent ? "h-3 w-3" : "h-1.5 w-1.5 opacity-50"}`}
-                        style={{ backgroundColor: CATEGORY_COLORS[inc.category] }}
-                      />
-                    </span>
-                  );
-                })}
+              {/* Real map backdrop (same free OSM tiles as the Global
+                  Conflict Map), flying to each incident's actual
+                  coordinates — dragging/zoom controls are disabled so it
+                  reads as a cinematic shot, not an interactive map. */}
+              <div className="pointer-events-none absolute inset-0">
+                <IncidentBriefingMapLoader incidents={incidents} currentIndex={index} active={status !== "idle"} />
               </div>
 
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/40" />
