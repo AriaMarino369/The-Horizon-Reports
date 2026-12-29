@@ -386,6 +386,12 @@ model MilitaryAirbase {
   createdBy   String        @default("bot") // "bot" | "admin"
   createdAt   DateTime      @default(now())
   updatedAt   DateTime      @updatedAt
+  // Last time the description/runway details below were checked for
+  // accuracy against current sources, by the monthly scheduled job (see
+  // lib/airbaseDetailsRun.ts). Retained as-is when a refresh finds nothing
+  // to change; this timestamp (not updatedAt) drives the monthly staleness
+  // check, same pattern as MilitaryAircraft.recentEventRefreshedAt.
+  detailsRefreshedAt DateTime?
 
   units AirbaseUnit[]
 
@@ -494,6 +500,13 @@ model MilitaryAircraft {
   recentEventSummary      String?
   recentEventPublishedAt  DateTime?
   recentEventRefreshedAt  DateTime?
+  // Last time description/development/operationalHistory/operatorsInRegion
+  // were checked for accuracy and new regional acquisitions, by the monthly
+  // scheduled job (see lib/aircraftDetailsRun.ts) — distinct from
+  // recentEventRefreshedAt above, which drives the separate fortnightly
+  // "Recent Events" job. Retained as-is when a refresh finds nothing to
+  // change.
+  detailsRefreshedAt     DateTime?
   status              ArticleStatus @default(DRAFT)
   createdBy           String        @default("bot")
   createdAt           DateTime      @default(now())
@@ -563,6 +576,11 @@ model Weapon {
   createdBy         String        @default("bot")
   createdAt         DateTime      @default(now())
   updatedAt         DateTime      @updatedAt
+  // Last time description/effectiveness/guidance/operatorsInRegion were
+  // checked for accuracy and new regional acquisitions, by the monthly
+  // scheduled job (see lib/weaponDetailsRun.ts). Retained as-is when a
+  // refresh finds nothing to change.
+  detailsRefreshedAt DateTime?
 
   aircraft AircraftWeapon[]
 
