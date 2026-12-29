@@ -50,7 +50,7 @@ export default async function NewsFeedsPage() {
       <SiteHeader role={session?.role ?? null} />
       <main className="mx-auto flex w-full max-w-4xl flex-1 flex-col gap-6 px-4 py-6">
         <div>
-          <h2 className="stencil text-lg text-foreground">Global Conflict Map</h2>
+          <h2 className="stencil text-2xl text-foreground">Global Conflict Map</h2>
           <p className="mt-1 max-w-2xl font-mono text-xs text-muted">
             Current air-power-relevant conflict incidents worldwide — airstrikes, UAV/drone
             activity, air-defence engagements, aircraft losses, and non-kinetic actions. At
