@@ -173,7 +173,10 @@ export function AiReporterPlayer({ segments, title }: { segments: VoiceoverSegme
 
       {open && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4"
+          // Matches IncidentBriefingPlayer's z-[1100] — kept above Leaflet's
+          // z-index-1000 panes/controls for consistency, in case this ever
+          // shares a page with the trending map.
+          className="fixed inset-0 z-[1100] flex items-center justify-center bg-black/90 p-4"
           role="dialog"
           aria-modal="true"
           aria-label="AI reporter"

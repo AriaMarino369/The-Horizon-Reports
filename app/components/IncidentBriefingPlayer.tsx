@@ -184,7 +184,13 @@ export function IncidentBriefingPlayer({ incidents }: { incidents: TrendingIncid
 
       {open && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4"
+          // z-[1100]: Leaflet's own panes/controls on this same page go up to
+          // z-index 1000 (.leaflet-top/.leaflet-bottom), and .leaflet-container
+          // doesn't establish its own stacking context (position: relative with
+          // z-index: auto), so those values compete directly with this overlay's
+          // at the same ancestor stacking level — a plain z-50 here was actually
+          // losing to the live map and rendering underneath it.
+          className="fixed inset-0 z-[1100] flex items-center justify-center bg-black/90 p-4"
           role="dialog"
           aria-modal="true"
           aria-label="Incident briefing"
