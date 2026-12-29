@@ -122,3 +122,16 @@ body {
 .trending-dark-tiles .leaflet-control-attribution a {
   color: var(--accent-strong);
 }
+
+/* Audio-reactive "mouth" bars for the AI Reporter player's abstract avatar —
+   driven inline per-bar (duration/delay) so a handful of bars can animate
+   out of sync without needing a dedicated keyframe for each one. */
+@keyframes waveform-bar {
+  0%,
+  100% {
+    transform: scaleY(0.25);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}

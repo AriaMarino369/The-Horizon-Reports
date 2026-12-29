@@ -3,7 +3,8 @@ import { SiteHeader } from "@/app/components/SiteHeader";
 import { fetchAllNewsFeedItems, type NewsFeedItem } from "@/lib/newsFeed";
 import { getActiveTrendingIncidents } from "@/lib/queries";
 import { TrendingNewsMapLoader } from "@/app/components/TrendingNewsMapLoader";
-import type { TrendingIncidentMapData } from "@/app/components/TrendingNewsMap";
+import type { TrendingIncidentMapData } from "@/app/components/trendingIncidentShared";
+import { IncidentBriefingPlayer } from "@/app/components/IncidentBriefingPlayer";
 import { format } from "date-fns";
 
 // Regenerated in the background at most once an hour (Vercel ISR) rather
@@ -65,6 +66,9 @@ export default async function NewsFeedsPage() {
             most one pin per country, auto-refreshed twice daily and auto-cleared after about
             a day. Hover or tap a pin for the source and summary.
           </p>
+          <div className="mt-3 flex flex-wrap items-center gap-3">
+            <IncidentBriefingPlayer incidents={incidents} />
+          </div>
           <div className="mt-3">
             <TrendingNewsMapLoader incidents={incidents} />
           </div>

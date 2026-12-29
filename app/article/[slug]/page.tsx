@@ -5,6 +5,7 @@ import { SiteHeader } from "@/app/components/SiteHeader";
 import { QuickBrief } from "@/app/components/QuickBrief";
 import { ReliabilityBadge } from "@/app/components/ReliabilityBadge";
 import { VoiceoverButton, type VoiceoverSegment } from "@/app/components/VoiceoverButton";
+import { AiReporterPlayer } from "@/app/components/AiReporterPlayer";
 import { REGION_LABELS } from "@/lib/sources";
 import { storyDateLabel } from "@/lib/weeks";
 import { proxiedImageUrl } from "@/lib/imageProxy";
@@ -59,6 +60,7 @@ export default async function ArticlePage({
           <ReliabilityBadge score={article.reliabilityScore} />
           <QuickBrief bullets={article.bullets} />
           <VoiceoverButton segments={voiceoverSegments} />
+          <AiReporterPlayer segments={voiceoverSegments} title={article.title} />
         </div>
 
         {article.images.length > 0 && (

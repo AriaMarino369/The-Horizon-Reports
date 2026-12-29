@@ -5,41 +5,14 @@ import { useMemo } from "react";
 import { MapContainer, TileLayer, Marker, Popup, Tooltip } from "react-leaflet";
 import L from "leaflet";
 import { formatDistanceToNow } from "date-fns";
+import {
+  CATEGORY_LABELS,
+  CATEGORY_COLORS,
+  flagEmoji,
+  type TrendingIncidentMapData,
+} from "@/app/components/trendingIncidentShared";
 
-export type TrendingIncidentMapData = {
-  id: string;
-  country: string;
-  countryCode: string | null;
-  latitude: number;
-  longitude: number;
-  category: "AIRSTRIKE" | "UAV_DRONE" | "AIR_DEFENSE" | "AIRCRAFT_LOSS" | "NON_KINETIC" | "OTHER";
-  title: string;
-  summary: string;
-  sourceName: string;
-  sourceUrl: string;
-  originalLanguage: string | null;
-  publishedAt: string | null; // ISO
-};
-
-const CATEGORY_LABELS: Record<TrendingIncidentMapData["category"], string> = {
-  AIRSTRIKE: "Airstrike",
-  UAV_DRONE: "UAV / Drone",
-  AIR_DEFENSE: "Air Defence",
-  AIRCRAFT_LOSS: "Aircraft Loss",
-  NON_KINETIC: "Non-Kinetic",
-  OTHER: "Other",
-};
-
-// Fixed categorical hues against the dark basemap — kept distinct and
-// legible without implying a severity ranking.
-const CATEGORY_COLORS: Record<TrendingIncidentMapData["category"], string> = {
-  AIRSTRIKE: "#d9463c",
-  UAV_DRONE: "#3987e5",
-  AIR_DEFENSE: "#c98500",
-  AIRCRAFT_LOSS: "#b03cd9",
-  NON_KINETIC: "#2f9e44",
-  OTHER: "#a3a68c",
-};
+export type { TrendingIncidentMapData };
 
 // ISO 639-1 -> readable label for the handful of languages this feature is
 // likely to actually see; falls back to the bare code for anything else.
@@ -60,12 +33,6 @@ const LANGUAGE_LABELS: Record<string, string> = {
   th: "Thai",
   vi: "Vietnamese",
 };
-
-function flagEmoji(cca2: string | null): string {
-  if (!cca2 || cca2.length !== 2) return "🏳️";
-  const codePoints = [...cca2.toUpperCase()].map((c) => 127397 + c.charCodeAt(0));
-  return String.fromCodePoint(...codePoints);
-}
 
 function incidentIcon(color: string) {
   // A soft glowing ring around a solid core — reads as a "heat" pin on a
