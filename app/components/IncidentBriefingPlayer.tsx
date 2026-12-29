@@ -206,8 +206,15 @@ export function IncidentBriefingPlayer({ incidents }: { incidents: TrendingIncid
               {/* Real map backdrop (same free OSM tiles as the Global
                   Conflict Map), flying to each incident's actual
                   coordinates — dragging/zoom controls are disabled so it
-                  reads as a cinematic shot, not an interactive map. */}
-              <div className="pointer-events-none absolute inset-0">
+                  reads as a cinematic shot, not an interactive map.
+                  `isolate` is load-bearing here: Leaflet's own panes/
+                  controls go up to z-index 1000, and .leaflet-container
+                  doesn't establish its own stacking context, so without
+                  `isolate` those values escape this wrapper and paint
+                  above the HUD/caption divs below (which have no z-index
+                  of their own) regardless of DOM order — exactly what was
+                  hiding them in practice. */}
+              <div className="isolate pointer-events-none absolute inset-0">
                 <IncidentBriefingMapLoader incidents={incidents} currentIndex={index} active={status !== "idle"} />
               </div>
 
