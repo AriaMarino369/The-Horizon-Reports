@@ -207,9 +207,14 @@ export function IncidentBriefingPlayer({ incidents }: { incidents: TrendingIncid
               <div
                 className="dot-grid absolute inset-0"
                 style={{
-                  transform: status === "idle" ? "scale(1)" : "scale(2.4)",
-                  transformOrigin: `${x}% ${y}%`,
-                  transition: "transform 1.1s ease, transform-origin 1.1s ease",
+                  // Pan first (shift the incident's point to the frame's
+                  // center, in the element's own untransformed coordinate
+                  // space), then zoom around that now-centered point — so
+                  // the camera visibly flies to the incident instead of
+                  // just zooming in place around wherever it started.
+                  transform:
+                    status === "idle" ? "scale(1)" : `scale(2.4) translate(${50 - x}%, ${50 - y}%)`,
+                  transition: "transform 1.1s ease",
                 }}
               >
                 {incidents.map((inc, i) => {
