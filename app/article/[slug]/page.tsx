@@ -60,7 +60,12 @@ export default async function ArticlePage({
           <ReliabilityBadge score={article.reliabilityScore} />
           <QuickBrief bullets={article.bullets} />
           <VoiceoverButton segments={voiceoverSegments} />
-          <AiReporterPlayer segments={voiceoverSegments} title={article.title} />
+          <AiReporterPlayer
+            segments={voiceoverSegments}
+            title={article.title}
+            region={article.region}
+            country={article.country}
+          />
         </div>
 
         {article.images.length > 0 && (

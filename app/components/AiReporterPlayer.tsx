@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { VoiceoverSegment } from "@/app/components/VoiceoverButton";
+import { REGION_LABELS } from "@/lib/sources";
+import type { Region } from "@/generated/prisma/client";
 
 // Same free Web Speech API narration as VoiceoverButton (zero cost, no API
 // key) wrapped in a broadcast-style video shell: an abstract animated
@@ -23,7 +25,17 @@ function wordsOf(text: string): Word[] {
   return [...text.matchAll(/\S+/g)].map((m) => ({ text: m[0], start: m.index ?? 0 }));
 }
 
-export function AiReporterPlayer({ segments, title }: { segments: VoiceoverSegment[]; title: string }) {
+export function AiReporterPlayer({
+  segments,
+  title,
+  region,
+  country,
+}: {
+  segments: VoiceoverSegment[];
+  title: string;
+  region: Region;
+  country?: string | null;
+}) {
   const [open, setOpen] = useState(false);
   const [index, setIndex] = useState(0);
   const [status, setStatus] = useState<Status>("idle");
@@ -230,6 +242,14 @@ export function AiReporterPlayer({ segments, title }: { segments: VoiceoverSegme
 
               {/* Lower-third karaoke captions */}
               <div className="absolute inset-x-0 bottom-0 flex flex-col gap-1.5 border-t border-accent/30 bg-background/80 p-4">
+                <div className="flex items-center gap-2">
+                  <span className="stencil rounded bg-accent px-1.5 py-0.5 text-[9px] font-semibold tracking-widest text-background">
+                    {REGION_LABELS[region]}
+                  </span>
+                  {country && (
+                    <span className="font-mono text-[10px] uppercase tracking-widest text-gold">{country}</span>
+                  )}
+                </div>
                 <span className="stencil text-[9px] tracking-widest text-gold">{current.label}</span>
                 <p className="text-sm leading-relaxed text-foreground sm:text-base">
                   {words.map((w, i) => (
